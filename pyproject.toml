@@ -1,0 +1,28 @@
+[project]
+name = "local-devops-observability-lab"
+version = "0.1.0"
+description = "Local DevOps lab: FastAPI app with observability and CI/CD"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27.0",
+  "pytest>=8.2.0",
+  "ruff>=0.6.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-select = ["I"]
+
+[tool.ruff.format]
+quote-style = "double"
